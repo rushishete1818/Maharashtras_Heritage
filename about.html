@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maharashtra's Heritage</title>
+
+<style>
+
+    @import url('https://fonts.googleapis.com/css2?family=Playwrite+DE+Grund:wght@100..400&display=swap');
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --primary: #e65100;
+    --primary-dark: #bf360c;
+    --text: #2b2b2b;
+    --muted: #6b6b6b;
+    --line: #e6e0d8;
+}
+
+body{
+    font-family: "Roboto" , sans-serif;
+    background-color: rgba(236, 235, 235, 0.6);
+    color: var(--text);
+}
+
+.flex{
+    display: flex;
+}
+a{
+    text-decoration: none;
+}
+.container{
+    max-width: 1400px;
+    margin-inline: auto;
+    overflow: hidden;
+    background-color:#FDFDFD;
+}
+
+
+    /* nav bar */
+
+.navbar-container{
+    background-color: orange;
+    height: 65px;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 25px;
+    min-width: 60vh;
+    position: relative;
+}
+.navbar-container a{
+    color: white;
+    font-weight: 550;
+    font-size: 1.1rem;
+}
+
+.nav-logo h1{
+    font-family: "Playwrite DE Grund", cursive;
+    font-optical-sizing: auto;
+    font-size: 1.7rem;
+    font-weight:bold;
+}
+.nav-logo span{
+    color: #FDFDFD;
+}
+.nav-logo .logo-s-colorchange{
+    color: red;
+    font-size: 2rem;
+    margin-right: 3px;
+}
+
+.nav-links{
+    gap: 50px;
+}
+.nav-links a{
+    margin-top: 10px;
+}
+
+.nav-links a:focus{
+    text-decoration: underline;
+}
+
+.nav-links ul{
+    min-width: 0px;
+}
+.nav-links a:hover{
+    color:rgba(128, 128, 128, 0.912);
+    transition: 0.4s ease;
+    transform: scale(1.1);
+}
+
+.nav-toggle{
+    display: none;
+}
+
+
+
+/* header */
+
+.header-img img{
+    width: 100%;
+    height: 625px;
+    object-fit: cover;
+    display: block;
+}
+.header-container{
+    position: relative;
+}
+/* dark layer so the white heading is always readable */
+.header-container::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+}
+.about-heading{
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    text-align: center;
+}
+.about-heading h1{
+    font-size: 3.8rem;
+    color: white;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+}
+
+/* main-container */
+
+.main-container{
+    padding: 30px;
+}
+.content-section{
+    max-width: 90%;
+    margin: 0 auto;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+
+.content-section:last-child{
+    border-bottom: none;
+}
+.content-section h2{
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--primary);
+    display: inline-block;
+}
+.content-section p{
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text);
+    text-align: left;
+    margin-bottom: 14px;
+}
+
+/* suggestion form */
+.suggestion label{
+    display: block;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+.suggestion textarea{
+    width: 100%;
+    padding: 14px;
+    font-family: inherit;
+    font-size: 1rem;
+    border: 1px solid #cfc8bf;
+    border-radius: 8px;
+    resize: vertical;
+}
+.suggestion textarea:focus{
+    outline: 2px solid var(--primary);
+    border-color: var(--primary);
+}
+.suggestion button{
+    margin-top: 14px;
+    padding: 11px 28px;
+    background-color: var(--primary);
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.suggestion button:hover{
+    background-color: var(--primary-dark);
+}
+.thanks{
+    margin-top: 14px;
+    color: #2e7d32;
+    font-weight: 500;
+}
+
+
+/* media qurries */
+
+
+@media screen and (max-width: 991px) {
+    .nav-toggle{
+        display: block;
+        margin-right: 20px;
+    }
+    .nav-toggle i{
+        font-size: 1.4rem;
+        transition: 0.2s ease-out;
+    }
+    .nav-toggle i:hover{
+        transform: scale(1.1);
+    }
+
+
+    .nav-links{
+        position: absolute;
+        background-color: rgba(143, 141, 141, 0.634);
+        backdrop-filter: blur(8px);
+        top: 100%;
+        left: -100%;
+        width: 100%;
+        padding-block: 20px;
+        transition: 0.2s ease-in-out;
+        text-align: center;
+        margin: 2px 0px 10px 0px;
+        border: 6px solid rgba(162, 162, 162, 0.56);
+        z-index: 3;
+    }
+
+    .nav-links.active{
+        left: 0;
+    }
+
+    .nav-links{
+        flex-direction: column;
+        gap: 22px;
+    }
+    .nav-links a{
+        color: white;
+        padding: 6px;
+        margin-inline: 60px;
+        border-radius: 5px;
+    }
+    .nav-links a:hover{
+        background-image: linear-gradient(white, grey);
+        color: black;
+    }
+    .header-img img{
+        width: 100%;
+        height: 425px;
+        object-fit: cover;
+    }
+
+    .about-heading{
+        top: 38%;
+    }
+    .about-heading h1{
+        font-size: 2.5rem;
+    }
+    .main-container{
+        padding: 30px 18px 50px;
+    }
+    .content-section h2{
+        font-size: 1.6rem;
+    }
+    .content-section p{
+        font-size: 1rem;
+    }
+}
+
+</style>
+
+</head>
+<body>
+    <!-- navbar -->
+    <nav>
+        <div class="navbar-container flex">
+            <div class="nav-logo">
+                <h1> <span> Maharashtra’<span class="logo-s-colorchange">s</span></span>Rich Heritage</h1>
+            </div>
+            <div class="nav-links flex" id="nav-links">
+                <a href="http://127.0.0.1:5500/MY%20HTML%20PROJECT/Maharashtra_Forts/forts-in-maharashtra.html#">Home</a>
+                <a href="">Hotels</a>
+                <a href="">Locations</a>
+                <a href="">Pages</a>
+                <a href="">Connect us</a>
+            </div>
+            <a href="#" class="nav-toggle" id="nav-toggle">
+                <i class="fa-solid fa-bars" style="color: #ffffff;"></i>
+            </a>
+        </div>
+    </nav>
+
+    <header class="header-container  container">
+        <div class="header-img">
+            <img src="about-backgroundimg.jpg" alt="Fort of Maharashtra">
+        </div>
+        <div class="about-heading">
+            <h1>About Us</h1>
+        </div>
+    </header>
+
+    <main class="main-container container">
+        <section class="content-section about-us">
+            <h2>About us</h2>
+            <p>
+                This website provides detailed information about the forts of Maharashtra. Every fort has its own page, and all regions are covered, including Pune, Lonavla, Raigad, Nashik, Satara and more.
+            </p>
+            <p>
+                The forts of Chhatrapati Shivaji Maharaj are the rich heritage of Maharashtra. Please help us keep them clean and free from garbage such as bottles and plastic of any kind. Remember that smoking and drinking are not allowed in any fort.
+            </p>
+        </section>
+
+        <section class="content-section mission">
+            <h2>Mission</h2>
+            <p>
+                Everyone knows about the forts of Chhatrapati Shivaji Maharaj. They are symbols of our cultural heritage and regional identity. But nowadays many visitors go to the forts only to enjoy their holidays, and they drink, smoke and throw plastic bags and bottles everywhere.
+            </p>
+            <p>
+                That is why we want strict action against this. If you see someone doing it, please warn them, or inform the locals and the police of that area.
+            </p>
+        </section>
+
+        <section class="content-section suggestion">
+            <h2>Suggestions</h2>
+            <form id="suggestion-form">
+                <label for="suggestion-text">Tell us how we can improve this website.</label>
+                <textarea id="suggestion-text" name="suggestion" rows="6" placeholder="Write your suggestion here..." required></textarea>
+                <button type="submit">Send suggestion</button>
+                <p class="thanks" id="thanks" hidden>Thank you! Your suggestion has been received.</p>
+            </form>
+        </section>
+
+    </main>
+
+
+    <script>
+        const toggleButton = document.getElementById('nav-toggle')
+        const navLinks = document.getElementById('nav-links')
+
+        toggleButton.addEventListener('click' , () => {
+           navLinks.classList.toggle('active');
+        })
+
+        // suggestion form (no backend yet - only shows a thank-you message)
+        const form = document.getElementById('suggestion-form')
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('thanks').hidden = false;
+            form.reset();
+        })
+    </script>
+
+</body>
+</html>

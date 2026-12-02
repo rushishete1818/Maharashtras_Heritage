@@ -1,0 +1,776 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: "Roboto" , sans-serif;
+    background-color: rgba(236, 235, 235, 0.6);
+    overflow: auto;
+}
+/* ------------------------------------------------------------------------------------------------- */
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin-inline: auto;
+    background-color: #FDFDFD;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);
+}
+/* ------------------------------------------------------------------------------------------------- */
+
+.container-main{
+    max-width: 1400px;
+    margin-inline: auto;
+    padding-block: 35px;
+    padding-inline: 15px;
+    overflow: hidden;
+    background-color:#FDFDFD;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);
+}
+.flex{
+    display: flex;
+}
+a{
+    text-decoration: none;
+}
+
+
+
+/* nav-bar */
+
+.navbar-container{
+    width: 100%;
+    background-color: orange;
+    height: 65px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;                       /* new */
+    padding-inline: 25px;
+    /* min-width: 60vh;  <- delete this, vh is a height unit */
+    position: relative;
+    z-index: 3;
+}
+
+
+
+.navbar-container a{
+    color: white;
+    font-weight: 550;
+    font-size: clamp(0.9rem, 1.2vw, 1.1rem);   /* shrinks smoothly */
+    white-space: nowrap;                        /* "About us" stays on one line */
+}
+
+
+
+.nav-logo h1 {
+    font-family: "Playwrite DE Grund", cursive;
+    font-size: clamp(1.2rem, 2vw, 1.7rem);
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.nav-logo span{
+    color: #FDFDFD;
+}
+
+
+.nav-logo .logo-s-colorchange{
+    color: red;
+    font-size: 1.2em;                           /* was 2rem, now scales with the logo */
+    margin-right: 3px;
+}
+
+
+
+.nav-links{
+    gap: clamp(14px, 2.5vw, 50px);              /* was fixed 50px */
+}
+
+.nav-links a{
+    margin-top: 10px;
+    position: relative;
+}
+
+
+
+.nav-links ul{
+    min-width: 0px;
+}
+
+.nav-links a:hover{
+    color:rgba(128, 128, 128, 0.912);
+    transition: 0.4s ease;
+    transform: scale(1.1);
+}
+
+.nav-toggle{
+    display: none;
+}
+
+.nav-links a::after{
+    content: '';
+    width: 0;
+    height: 2.5px;
+    left: 0;
+    top: 100%;
+    background: white;
+    position: absolute;
+    margin-top: 1px;
+    transition: 0.5s;
+}
+.nav-links a:hover::after{
+   width: 100%;
+}
+
+
+
+
+
+/* shiledar container */
+
+.shiledar-word{
+    padding: 10px 10px;
+    /* font-size: 1.3rem; */
+    color: rgba(133, 132, 132, 0.934);
+    /* background-color: white; */
+    font-size: clamp(0.9rem, 3vw, 1.3rem);
+    line-height: 1.6;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.shiledar-container{
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   padding: 15px 30px;
+   margin-top: 60px;
+   margin-bottom: 60px;
+   border-radius: 10px; 
+   position: relative; 
+   background-color: rgb(229, 228, 228);
+}
+
+.shiledar-container img{
+   height: 100px;
+   width: 80px;
+   border-radius: 12px;
+}
+
+
+.jai-bhavani{
+    /* font-size: 3rem; */
+    color: orangered;
+    text-align: center;
+    /* margin-block: 100px; */
+    font-size: clamp(1.3rem, 4vw, 3rem);
+    line-height: 1.5;
+    margin-block: clamp(25px, 6vw, 100px);
+}
+
+/* names container */
+
+.names-container{
+    display: flex;
+    margin-block: 50px;
+    flex-wrap: wrap;
+    gap: 18px; 
+    background-color:#FDFDFD;
+    padding: 30px 30px;
+}
+.names-container .names{
+    background-color: rgb(222, 63, 52);
+    color: white;
+    font-weight: 700;
+    padding: 10px 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: clamp(0.7rem, 3vw, 0.9rem);
+    max-width: 100%;
+    min-width: 0;
+}
+
+.names-container .names:hover{
+    background-color: #FDFDFD;
+    box-shadow: 0 0 10px rgb(222, 63, 52);
+    /*border: orange 2px solid;*/
+    transition: 0.2s ease;
+    color: orange;
+}
+
+.names-container .names:hover a{
+    color: rgb(222, 63, 52);
+}
+
+.names-container .names:active{
+    background-color: rgba(250, 114, 114, 0.738);
+    /* background-color:rgb(248, 122, 38); */
+    color: white;
+}
+.names-container a{
+    color: #FDFDFD;
+}
+
+
+
+
+
+/* fort box */
+
+.fort-box{
+    flex-direction: column;
+    gap: 15px;
+    margin-block: 70px;
+}
+
+
+
+.fort-box h1{
+    color: red;
+    font-size: clamp(1.05rem, 3vw, 2rem);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+
+.fort-box-img-container {
+    gap: 50px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-block: 20px;
+    /* width: 100%;
+    min-width: 0; */
+}
+   
+
+
+
+.fort-box-img-container .fort-img img{
+    width: 480px;
+    height: 300px;
+    object-fit: cover;          /* crops instead of stretching */
+    object-position: center; /* keeps faces in view */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    border-radius: 10px;
+    display: block;
+}
+
+ 
+
+
+.fort-box-img-container img:hover{
+    transform: scale(1.1);
+    transition: 0.9s ease;
+}
+
+.marathi-parichai li{
+    font-size: clamp(0.95rem, 1.2vw, 1.8rem);
+}
+
+.marathi-para{
+    margin-bottom: 10px;
+    font-family: "Noto Sans", sans-serif;
+    font-optical-sizing: auto;
+    /* font-size: clamp(1.1rem, 3vw, 1.5rem); */
+}
+
+.marathi-info h3{
+    margin-top: 25px;
+    margin-bottom: 15px;
+    font-size: clamp(0.9rem, 2vw, 1.5rem);
+    line-height: 1.5;
+}
+
+.marathi-info h4{
+    font-size: clamp(0.8rem, 2vw, 1.3rem);
+}
+
+.fort-box p {
+    font-size: clamp(0.95rem, 1.2vw, 1.8rem);
+    color: rgb(58, 57, 57);
+    line-height: 1.9;
+    word-spacing: normal;
+    font-weight: 400;
+}
+
+
+
+.go-top {
+  display: inline-block;        /* padding vertically barobar lagnyasathi */
+  padding: clamp(5px, 1.5vw, 8px) clamp(7px, 4vw, 13px);         /*  inner space: vertical horizontal */
+  margin-block: 20px;
+  font-size: clamp(0.7rem, 2.5vw, 1rem); 
+  color: #0000ee;
+  text-decoration: none;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.20);          /* suruvatila shadow nahi */
+  transition: box-shadow 0.3s ease,
+  transform 0.3s ease,
+  background-color 0.3s ease;
+}
+
+.go-top:hover {
+  background-color: #FDFDFD;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.50);  /* hover var shadow */
+  transform: translateY(-3px);                  /* thoda var uchalto */
+}
+
+
+/*  divider */
+
+.divider {
+  border: none;
+  height: 7px;
+  background: linear-gradient(to right, transparent, #cf2566, transparent);
+  margin: 30px 0;
+}
+
+
+
+.divider-icon {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 30px 0;
+  color: #656464;
+}
+.divider-icon::before,
+.divider-icon::after {
+  content: "";
+  flex: 1;
+  border-top: 4px solid #7b7c8979;
+}
+.divider-icon span {
+  padding: 0 15px;
+  font-size: clamp(1.2rem, 1.1vw, 1.6rem);
+}
+
+
+
+
+/* footer */
+
+.footer-container{
+    background-color: slategray;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding-block: 60px;
+    margin-block: 20px;
+    margin-top: 50px;
+}
+.footer-container ul{
+    flex-direction: column;
+    list-style: none;
+    gap: 20px;
+    font-size: clamp(0.75rem, 1.8vw, 1.1rem);
+}
+
+.footer-left{
+    flex-direction: column;
+    gap: 25px;
+    margin-bottom: 45px;
+}
+
+.footer-left li:hover{
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+
+
+.footer-left li:hover{
+    color: black;
+    text-decoration:  underline;
+}
+
+
+.footer-right{
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+}
+.footer-right i{
+    font-size: clamp(0.8rem, 2.5vw, 1.6rem);
+    margin-top: 4px;
+    background-color: white;
+    padding: 5px;
+    border-radius: 6px;
+    color: black;
+    transition: 0.2s ease-in-out;
+}
+.footer-right a{
+    gap: 20px;
+}
+.footer-right span{
+    margin-top: 10px;
+    color: white;
+    transition: 0.2s ease;
+    font-size: clamp(0.75rem, 1.8vw, 1.1rem);
+}
+
+
+
+
+/* Responsive footer */
+.footer-left h2,
+.footer-right h2 {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.footer-right .insta:hover{
+    color: white;
+    background-image: linear-gradient(to bottom right, purple,pink,red,orange);
+}
+.footer-right .facebook:hover{
+    color: #085ef2;
+}
+.footer-right .youtube:hover{
+    color: red;
+}
+.footer-right .whatsapp:hover{
+    background-color: rgb(41, 189, 41);
+    color: white;
+}
+.footer-right .x:hover{
+    background-color: black;
+    color: white;
+}
+
+.footer-right span:hover{
+    color: black;
+    text-decoration: underline;
+}
+
+
+
+
+
+
+ /* responsive page code */
+ 
+ 
+ 
+/* =====================================
+   RESPONSIVE DESIGN
+   Add at the END of your CSS
+===================================== */
+
+
+
+
+
+/* =====================================
+   TABLET: 768px - 1024px
+===================================== */
+
+@media (max-width: 1024px) {
+
+    .navbar-container {
+        padding-inline: 18px;
+    }
+
+    .nav-logo h1 {
+        font-size: clamp(1rem, 2vw, 1.4rem);
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .names-container {
+        padding: 24px;
+        gap: 12px;
+    }
+
+    .names-container .names {
+        flex: 1 1 calc(50% - 12px);
+        padding: 12px 16px;
+        text-align: center;
+    }
+
+    .fort-box {
+        margin-block: 45px;
+    }
+
+    .fort-box-img-container {
+        gap: 14px;
+    }
+
+}
+
+/* =====================================
+   MOBILE: 767px and below
+===================================== */
+
+@media (max-width: 767px) {
+
+    /* Navbar */
+    .navbar-container {
+        height: 65px;
+        padding-inline: 12px;
+        gap: 8px;
+        
+    }
+
+    
+    .shiledar-container.container {
+        width: calc(100% - 24px);
+        margin: 25px 12px;
+        padding: 12px;
+    }
+
+
+    .nav-logo {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .nav-logo h1 {
+        font-size: clamp(0.75rem, 3.5vw, 1.25rem);
+        white-space: normal;
+        line-height: 1.25;
+        overflow-wrap: normal;
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        padding: 8px;
+        border: 0;
+        background: transparent;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+
+    /* Mobile dropdown */
+    nav {
+        position: relative;
+        z-index: 100;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 12px;
+        background: orange;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        white-space: normal;
+        font-size: 1rem;
+        margin-top: 0;
+        padding: 12px;
+    }
+
+    .nav-links a:hover {
+        transform: none;
+    }
+
+    .nav-links a::after {
+        display: none;
+    }
+
+    /* Section headings */
+    .shiledar-container {
+        margin: 25px 12px;
+        padding: 12px;
+    }
+
+    .shiledar-word {
+        padding: 5px;
+        /* font-size: clamp(1rem, 3.5vw, 1.3rem); */
+    }
+
+    .jai-bhavani {
+        margin-block: 30px;
+        padding-inline: 10px;
+    }
+
+    /* Names */
+    .names-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 16px 12px;
+        margin-block: 25px;
+        gap: 10px;
+    }
+
+    .names-container .names {
+        padding: 10px 8px;
+        text-align: center;
+    }
+
+    .names-container .names a {
+        /* font-size: 0.9rem; */
+        line-height: 1.6;
+    }
+
+    /* Biography */
+    .container-main {
+        padding: 20px 12px;
+    }
+
+    .fort-box {
+        margin-block: 25px;
+        gap: 12px;
+    }
+
+    .fort-box-img-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-block: 10px;
+    }
+
+    .fort-box-img-container .fort-img {
+        width: 100%;
+        max-width: none;
+    }
+
+  
+    .fort-box-img-container .fort-img img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        height: auto;
+        object-fit: cover;
+        object-position: center;
+    }
+
+
+    .fort-box p {
+        line-height: 1.8;
+        word-spacing: normal;
+    }
+
+    .marathi-info ul {
+        padding-left: 20px;
+        margin-left: 0 !important;
+    }
+
+    .marathi-info li {
+        overflow-wrap: anywhere;
+    }
+
+    .marathi-info h3 {
+        margin-top: 22px;
+        margin-bottom: 12px;
+    }
+
+    /* Footer */
+    .footer-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+        padding: 30px 20px;
+    }
+
+    .footer-left {
+        margin-bottom: 0;
+    }
+
+    .footer-right {
+        width: 100%;
+        text-align: left;
+    }
+}
+
+/* =====================================
+   SMALL MOBILE: 380px and below
+===================================== */
+
+@media (max-width: 380px) {
+
+    .navbar-container {
+        padding-inline: 8px;
+        
+    }
+
+    .nav-logo h1 {
+        font-size: 0.78rem;
+    }
+
+    .nav-toggle {
+        font-size: 1.3rem;
+        padding: 6px;
+    }
+
+    .names-container {
+        grid-template-columns: 1fr;
+        padding: 12px 10px;
+        gap: 8px;
+    }
+
+    .names-container .names {
+        padding: 10px;
+    }
+
+    .fort-box-img-container {
+        gap: 8px;
+    }
+
+    .fort-box p {
+        line-height: 1.75;
+    }
+
+    .shiledar-container {
+        margin-inline: 10px;
+        padding: 8px;
+    }
+}
+
+
+/* 
+@media (min-width: 768px) {
+    .fort-box-img-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 400px));
+        justify-content: center;
+        gap: 40px;
+        margin-inline: 20px;
+    }
+
+    .fort-box-img-container .fort-img img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+    }
+} */
+
+
+@media (max-width: 480px) {
+    .footer-container {
+        gap: 15px;
+        padding: 25px 10%;
+    }
+
+    .footer-container ul {
+        gap: 15px;
+    }
+
+    .footer-right {
+        gap: 15px;
+    }
+
+    .footer-right a {
+        gap: 8px;
+    }
+}

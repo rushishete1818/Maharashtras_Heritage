@@ -1,0 +1,325 @@
+
+@media screen and (max-width: 1150px){
+    .nav-toggle{
+        display: block;
+        margin-right: 10px;
+    }
+
+    .nav-toggle i{
+        font-size: clamp(1rem, 4vw, 1.5rem);
+        transition: 0.2s ease-out;
+    }
+    .nav-toggle i:hover{ transform: scale(1.1); }
+
+    .nav-links{
+        position: absolute;
+        background-color: rgba(143, 141, 141, 0.634);
+        backdrop-filter: blur(10px);
+        top: 100%;
+        left: -100%;
+        width: 100%;
+        height: 450px;
+        padding-block: 20px;
+        transition: 0.2s ease-in-out;
+        text-align: center;
+        margin: 2px 0px 10px 0px;
+        border: 6px solid rgba(162, 162, 162, 0.56);
+        flex-direction: column;
+        gap: 28px;
+    }
+    .nav-links.active{ left: 0; }
+    .nav-links a{
+        color: white;
+        padding: 6px;
+        margin-inline: 60px;
+        border-radius: 5px;
+    }
+    .nav-links a:hover{
+        background-image: linear-gradient(white, grey);
+        color: black;
+    }
+    .nav-links a::after{ 
+        margin-top: -1px; 
+    }
+
+    .forts-names-container {
+        padding: 24px;
+        gap: 12px;
+    }
+
+    .forts-names-container .names {
+        flex: 1 1 calc(50% - 12px);
+        padding: 12px 16px;
+        text-align: center;
+    }
+
+   
+
+}
+
+
+
+
+@media screen and (min-width: 850px){
+    .fort-box .fort-box-img-container{
+        max-width: 1300px;        /* total grid width, so each photo is about 420px */
+        margin-inline: auto;     /* keeps the grid centred */
+        gap: 50px;
+    }
+
+    .fort-box-img-container .fort-img img{
+        aspect-ratio: 16 / 9;   /* shorter photos */
+    }
+}
+
+
+
+
+@media screen and (max-width: 991px){
+    .fort-box-img-container img{
+        width: calc(100% - 5px);
+        /* height: 200px; */
+    }
+    .fort-box-img-container {
+        gap: 50px;
+    }
+    .fort-box{
+        padding-inline: 0px;
+    }
+
+
+    /* Names */
+    .forts-names-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 16px 12px;
+        margin-block: 25px;
+        gap: 10px;
+    }
+
+    .forts-names-container .names {
+        padding: 10px 8px;
+        text-align: center;
+        font-size: 0.9rem;
+    }
+
+    .forts-names-container .names a {
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+
+    
+    .list-of-forts{
+        margin-top: 20px;
+    }
+    .header-container{
+        margin-bottom: 30px;
+    }
+
+    
+    .nav-toggle{
+        display: block;
+        margin-right: 20px;
+    }
+    
+    
+    .nav-toggle i:hover{
+        transform: scale(1.1);
+    }
+
+
+    .nav-links{
+        position: absolute;
+        background-color: rgba(143, 141, 141, 0.634);
+        backdrop-filter: blur(10px);
+        top: 100%;
+        left: -100%;
+        width: 100%;
+        height: 450px;
+        padding-block: 20px;
+        transition: 0.2s ease-in-out;
+        text-align: center;
+        margin: 2px 0px 10px 0px;
+        border: 6px solid rgba(162, 162, 162, 0.56);
+
+    }
+
+    .nav-links.active{
+        left: 0;
+    }
+    .marquee.remove{
+        display: none;
+    }
+     
+    .nav-links{
+        flex-direction: column;
+        gap: 28px;
+    }
+    .nav-links a{
+        color: white;
+        padding: 6px;
+        margin-inline: 60px;
+        border-radius: 5px;
+    }
+    .nav-links a:hover{
+        background-image: linear-gradient(white, grey);
+        /* background-color: #FDFDFD; */
+        color: black;
+        
+    }
+    h2 .marquee{
+        padding-bottom: 30px;
+        padding-top: 7.5px;
+        word-spacing: 2px;
+        letter-spacing: 1px;
+        
+    }
+
+    .nav-links a::after{
+        margin-top: -1px;
+    }
+    .signPage{
+        height: 320px;
+        width: 250px;
+        top: 200px;
+        padding: 30px 10px;
+    }
+    .signPage form{
+        gap: 25px;
+
+    }
+    .signPage h1{
+        font-size: 1.5rem;
+    }
+   
+    
+}
+
+@media screen and (max-width: 544px) {
+    
+
+    .location img{
+        width: 100px;
+        height: 60px;
+    }
+    
+    .navbar-container{
+       min-width: 100%;
+       padding-inline: 15px; 
+    }
+    
+    
+    .signPage{
+        height: 360px;
+        width: 100%;
+        top: 65px;
+        padding: 30px 10px;
+    }
+    .signPage form{
+        gap: 35px;
+
+    }
+    .signPage h1{
+        font-size: 1.5rem;
+    }
+    .signPage.activate{
+        right: 0px;
+    }
+    
+
+    .fort-box p{
+        line-height: 1.6; 
+    }
+
+
+
+   
+    /* mobile: panel slides in full width */
+    .signPage.activate{ transform: none; }
+
+    /* logo no longer overlaps the menu icon */
+    .nav-logo{ 
+        min-width: 0; flex: 1; 
+    }
+    .nav-logo h1{
+        white-space: normal;
+        line-height: 1.2;
+        /* font-size: clamp(0.95rem, 4.8vw, 1.3rem); */
+    }
+    .nav-toggle{ 
+        margin-right: 0; 
+    }
+    
+    .shiledar-container{ 
+        padding: 12px 15px; gap: 10px; 
+    }
+    .shiledar-container img{ 
+        width: 55px; height: 70px; 
+    }
+
+    .list-of-forts,
+    .forts-names-container{ 
+        padding-inline: 15px; 
+    }
+
+    
+}
+
+
+    
+
+
+@media screen and (max-width: 431px) {
+    
+
+    .location img{
+        width: 80px;
+        height: 50px;
+    }
+    
+    .nav-toggle{
+        margin-right: 10px;
+    }
+
+    .signPage{
+        height: 400px;
+        width: 100%;
+        top: 65px;
+        padding: 30px 10px;
+    }
+    .signPage form{
+        gap: 35px;
+
+    }
+    .signPage h1{
+        font-size: 1.4rem;
+    }
+    .signPage.activate{
+        right: 0px;
+    }
+
+    .forts-names-container {
+        grid-template-columns: 1fr;
+        padding: 12px 10px;
+        gap: 8px;
+    }
+
+    .forts-names-container .names {
+        padding: 10px;
+    }
+   
+}
+
+
+
+
+
+/* 6. Footer: stack on small screens */
+@media (max-width: 768px){
+    .footer-container{
+        flex-direction: column;
+        gap: 40px;
+        padding-inline: 20px;
+    }
+    .footer-left{ margin-bottom: 0; }
+}
