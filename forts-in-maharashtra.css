@@ -323,15 +323,32 @@ a{
     color: #FDFDFD;
 }
 
-h2 .marquee{
+/* marquee tag */
+
+
+h2.marquee {
     background-color: crimson;
     color: rgb(255, 255, 255);
-    scroll-behavior: smooth;
-    padding-bottom: 40px;
-    padding-top: 10px;
+    padding-block: 10px;
     word-spacing: 2px;
     letter-spacing: 1px;
-    font-size: clamp(0.9rem, 4vw, 1.6rem);
+    font-size: clamp(0.6rem, 4vw, 1.2rem);
+
+    overflow: hidden;       /* new */
+    white-space: nowrap;    /* new */
+    margin: 50px 0;         /* replaces vspace */
+}
+
+h2.marquee span {
+    display: inline-block;
+    padding-left: 100%;                       /* starts from the right edge */
+    will-change: transform;                   /* smooth on mobile */
+    animation: scroll-left 10s linear infinite;
+}
+
+@keyframes scroll-left {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-100%); }
 }
 
 
