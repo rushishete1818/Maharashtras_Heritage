@@ -65,7 +65,7 @@ a{
 }
 
 .navbar-container.shrink .nav-logo h1 {
-    font-size: clamp(1rem, 2vw, 1.6rem); 
+    font-size: clamp(0.85rem, 2vw, 1.3rem);  
     transition: font-size 1s ease;
 }
 
