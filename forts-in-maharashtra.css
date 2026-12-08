@@ -7,6 +7,7 @@ body{
     font-family: "Roboto" , sans-serif;
     background-color: rgba(236, 235, 235, 0.6);
     overflow: auto;
+    padding-top: 65px;
 }
 .container{
     max-width: 1400px;
@@ -244,26 +245,23 @@ a{
 }
 
 
-/* go to top btn */
-
 /* Back to Top Button */
 
 .back-to-top {
     position: fixed;
-    top: 60px;
     left: 50%;
     transform: translateX(-50%);
 
-    padding: 10px 12px;
     background: rgba(116, 116, 116, 0.55);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.5);
     color: white;
 
-
+    top: clamp(55px, 8vh, 60px);
+    padding: clamp(9px, 1.2vw, 10px) clamp(10px, 2vw, 12px);
+    font-size: clamp(9px, 1.2vw, 13px);
     border-radius: 5px;
-    font-size: 13px;
     font-weight: bold;
 
     cursor: pointer;
@@ -284,7 +282,6 @@ a{
 .back-to-top:hover {
     background-color: cornflowerblue;
 }
-
 
 /* shiledar-container */
 
