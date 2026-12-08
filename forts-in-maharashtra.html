@@ -43,6 +43,9 @@
         </div>
     </nav>
 
+    <button id="backToTop" class="back-to-top">
+       Go to Top ↑
+    </button>
 
     <!-- header -->
 
@@ -85,9 +88,27 @@
 
          //below code is for navbar scrolling
 
+        const navbar = document.querySelector(".navbar-container");
+        const backToTop = document.getElementById("backToTop");
+
         window.addEventListener("scroll", () => {
-         document.querySelector(".navbar-container")
-        .classList.toggle("shrink", window.scrollY > 50);
+
+        // Shrink navbar
+        navbar.classList.toggle("shrink", window.scrollY > 50);
+
+        // Show Back to Top button
+        backToTop.classList.toggle("show", window.scrollY > 200);
+
+        });
+
+        // Scroll to top on button click
+        backToTop.addEventListener("click", () => {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
         });
 
     </script> 
