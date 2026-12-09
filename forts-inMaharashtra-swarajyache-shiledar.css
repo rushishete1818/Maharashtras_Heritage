@@ -674,11 +674,6 @@ a{
         /* font-size: clamp(1rem, 3.5vw, 1.3rem); */
     }
 
-    .jai-bhavani {
-        margin-block: 30px;
-        padding-inline: 10px;
-    }
-
     /* Names */
     .names-container {
         display: grid;
