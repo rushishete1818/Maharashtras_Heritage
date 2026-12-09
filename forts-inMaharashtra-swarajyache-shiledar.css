@@ -39,18 +39,52 @@ a{
 
 /* nav-bar */
 
-.navbar-container{
-    width: 100%;
+
+.navbar-container {
     background-color: orange;
     height: 65px;
+    width: 100%;
+    box-sizing: border-box;
+
+    display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;                       /* new */
+    gap: 1rem;
+
     padding-inline: 25px;
-    /* min-width: 60vh;  <- delete this, vh is a height unit */
-    position: relative;
-    z-index: 3;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    z-index: 1000;
+    transition: all 0.4s ease;
 }
+
+
+
+/* Navbar shrink effect */
+
+.navbar-container.shrink {
+    height: 48.75px;
+}
+
+.navbar-container.shrink .nav-logo h1 {
+    font-size: clamp(0.85rem, 2vw, 1.3rem); 
+    transition: font-size 1s ease;
+}
+
+.navbar-container.shrink .nav-links a {
+    font-size: 0.95rem;
+    transition: font-size 1s ease;
+}
+
+.navbar-container.shrink .sign-btn button {
+    padding: 6px 15px;
+    font-size: 0.85rem;
+    transition: all 1s ease;
+}
+
 
 
 
@@ -124,6 +158,46 @@ a{
 }
 
 
+
+/* go to top btn */
+
+/* Back to Top Button */
+
+.back-to-top {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: rgba(116, 116, 116, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: white;
+
+    top: clamp(55px, 8vh, 60px);
+    padding: clamp(9px, 1.2vw, 10px) clamp(10px, 2vw, 12px);
+    font-size: clamp(9px, 1.2vw, 13px);
+    border-radius: 5px;
+    font-weight: bold;
+
+    cursor: pointer;
+    z-index: 999;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+}
+
+/* Show button on scroll */
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background-color: cornflowerblue;
+}
 
 
 
