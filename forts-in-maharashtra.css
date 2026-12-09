@@ -589,6 +589,8 @@ h2 .marquee{
     font-size: clamp(0.6rem, 1.1vw, 1.8rem); 
 }
 
+
+
 /* footer */
 
 .footer-container{
@@ -605,7 +607,7 @@ h2 .marquee{
     flex-direction: column;
     list-style: none;
     gap: 20px;
-    font-size: 1.1rem;
+    font-size: clamp(0.75rem, 1.8vw, 1.1rem);
 }
 
 .footer-left{
@@ -632,7 +634,7 @@ h2 .marquee{
     gap: 20px;
 }
 .footer-right i{
-    font-size: 1.6rem;
+    font-size: clamp(0.8rem, 2.5vw, 1.6rem);
     margin-top: 4px;
     background-color: white;
     padding: 5px;
@@ -647,6 +649,16 @@ h2 .marquee{
     margin-top: 10px;
     color: white;
     transition: 0.2s ease;
+    font-size: clamp(0.75rem, 1.8vw, 1.1rem);
+}
+
+
+
+
+/* Responsive footer */
+.footer-left h2,
+.footer-right h2 {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
 }
 
 .footer-right .insta:hover{
