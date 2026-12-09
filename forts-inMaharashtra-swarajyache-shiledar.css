@@ -86,8 +86,6 @@ a{
 }
 
 
-
-
 .navbar-container a{
     color: white;
     font-weight: 550;
@@ -159,6 +157,7 @@ a{
 
 
 
+
 /* go to top btn */
 
 /* Back to Top Button */
@@ -198,6 +197,8 @@ a{
 .back-to-top:hover {
     background-color: cornflowerblue;
 }
+
+
 
 
 
@@ -242,6 +243,7 @@ a{
     line-height: 1.5;
     margin-block: clamp(25px, 6vw, 100px);
 }
+
 
 /* names container */
 
@@ -574,6 +576,9 @@ a{
         gap: 14px;
     }
 
+    .jai-bhavani{
+        margin-top: 70px;
+    }
 }
 
 /* =====================================
@@ -618,9 +623,11 @@ a{
         padding: 8px;
         border: 0;
         background: transparent;
-        color: white;
-        font-size: 1.5rem;
         cursor: pointer;
+    }
+
+    .nav-toggle i{
+        font-size: 1.3rem;
     }
 
     /* Mobile dropdown */
@@ -629,18 +636,27 @@ a{
         z-index: 100;
     }
 
-    .nav-links {
-        display: none;
+    .nav-links{
         position: absolute;
+        background-color: rgba(143, 141, 141, 0.634);
+        backdrop-filter: blur(10px);
         top: 100%;
-        left: 0;
+        left: -100%;
         width: 100%;
+        padding-block: 20px;
+        transition: 0.2s ease-in-out;
+        text-align: center;
+        margin: 2px 0px 10px 0px;
+        border: 6px solid rgba(162, 162, 162, 0.56);
         flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 8px 12px;
-        background: orange;
-        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        gap: 28px;
+    }
+    .nav-links.active{ left: 0; }
+    .nav-links a{
+        color: white;
+        padding: 6px;
+        margin-inline: 60px;
+        border-radius: 5px;
     }
 
     .nav-links.active {
@@ -673,6 +689,8 @@ a{
         padding: 5px;
         /* font-size: clamp(1rem, 3.5vw, 1.3rem); */
     }
+
+    
 
     /* Names */
     .names-container {
@@ -778,7 +796,7 @@ a{
     }
 
     .nav-toggle {
-        font-size: 1.3rem;
+        /* font-size: 1.3rem; */
         padding: 6px;
     }
 
@@ -807,22 +825,6 @@ a{
 }
 
 
-/* 
-@media (min-width: 768px) {
-    .fort-box-img-container {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 400px));
-        justify-content: center;
-        gap: 40px;
-        margin-inline: 20px;
-    }
-
-    .fort-box-img-container .fort-img img {
-        width: 100%;
-        height: 300px;
-        object-fit: cover;
-    }
-} */
 
 
 @media (max-width: 480px) {
@@ -841,5 +843,8 @@ a{
 
     .footer-right a {
         gap: 8px;
+    }
+    .nav-toggle i{
+        font-size: 1.1rem;
     }
 }
