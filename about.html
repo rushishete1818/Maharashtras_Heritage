@@ -358,12 +358,38 @@ a{
 
 
     <script>
-        const toggleButton = document.getElementById('nav-toggle')
-        const navLinks = document.getElementById('nav-links')
+         const toggleButton = document.getElementById('nav-toggle');
+        const navLinks = document.getElementById('nav-links');
 
-        toggleButton.addEventListener('click' , () => {
-           navLinks.classList.toggle('active');
-        })
+        toggleButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+
+            navLinks.classList.toggle('active');
+            marquee.classList.toggle('remove');
+        });
+
+        // Close navbar when clicking outside
+        document.addEventListener('click', (e) => {
+
+            if (
+                !navLinks.contains(e.target) &&
+                !toggleButton.contains(e.target)
+            ) {
+                navLinks.classList.remove('active');
+                marquee.classList.remove('remove');
+            }
+
+        });
+
+        // Close navbar after clicking a navigation link
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                marquee.classList.remove('remove');
+            });
+        });
+
 
         // suggestion form (no backend yet - only shows a thank-you message)
         const form = document.getElementById('suggestion-form')
