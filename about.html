@@ -366,7 +366,7 @@ a{
             e.stopPropagation();
 
             navLinks.classList.toggle('active');
-            marquee.classList.toggle('remove');
+           
         });
 
         // Close navbar when clicking outside
@@ -377,7 +377,7 @@ a{
                 !toggleButton.contains(e.target)
             ) {
                 navLinks.classList.remove('active');
-                marquee.classList.remove('remove');
+               
             }
 
         });
@@ -386,7 +386,7 @@ a{
         navLinks.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
                 navLinks.classList.remove('active');
-                marquee.classList.remove('remove');
+               
             });
         });
 
