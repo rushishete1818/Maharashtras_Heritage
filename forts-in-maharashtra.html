@@ -67,24 +67,66 @@
 
 <!-- java script -->
     <script>
-        const toggleButton = document.getElementById('nav-toggle')
-        const navLinks = document.getElementById('nav-links')
-        
-        
-        toggleButton.addEventListener('click' , () => {
-        navLinks.classList.toggle('active');
-        marquee.classList.toggle('remove');
-        
-     })
+        const toggleButton = document.getElementById('nav-toggle');
+        const navLinks = document.getElementById('nav-links');
 
+        toggleButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+
+            navLinks.classList.toggle('active');
+            marquee.classList.toggle('remove');
+        });
+
+        // Close navbar when clicking outside
+        document.addEventListener('click', (e) => {
+
+            if (
+                !navLinks.contains(e.target) &&
+                !toggleButton.contains(e.target)
+            ) {
+                navLinks.classList.remove('active');
+                marquee.classList.remove('remove');
+            }
+
+        });
+
+        // Close navbar after clicking a navigation link
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                marquee.classList.remove('remove');
+            });
+        });
+
+       
         
+        // Sign in page JavaScript
 
-       const signButton = document.getElementById('sign-btn')
-       const signPage = document.getElementById('sign-page')
+        const signButton = document.getElementById('sign-btn');
+        const signPage = document.getElementById('sign-page');
 
-       signButton.addEventListener('click' , () => {
-        signPage.classList.toggle('activate');
-       })
+        signButton.addEventListener('click', (e) => {
+            e.stopPropagation();
+
+            // Close mobile navbar first
+            navLinks.classList.remove('active');
+            marquee.classList.remove('remove');
+
+            // Open and close Sign in page
+            signPage.classList.toggle('activate');
+        });
+
+        // Keep existing outside-click functionality
+        document.addEventListener('click', (e) => {
+            if (
+                !signPage.contains(e.target) &&
+                !signButton.contains(e.target)
+            ) {
+                signPage.classList.remove('activate');
+            }
+        });
+
 
          //below code is for navbar scrolling
 
