@@ -162,6 +162,8 @@ a{
 
 /* Back to Top Button */
 
+
+
 .back-to-top {
     position: fixed;
     left: 50%;
@@ -825,6 +827,22 @@ a{
 }
 
 
+/* 
+@media (min-width: 768px) {
+    .fort-box-img-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 400px));
+        justify-content: center;
+        gap: 40px;
+        margin-inline: 20px;
+    }
+
+    .fort-box-img-container .fort-img img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+    }
+} */
 
 
 @media (max-width: 480px) {
@@ -846,5 +864,93 @@ a{
     }
     .nav-toggle i{
         font-size: 1.1rem;
+    }
+}
+
+
+
+
+/* Floating Reading Mode Button */
+
+.reading-mode-btn {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 15px 20px;
+    border: none;
+    border-radius: 50px;
+
+    background-color: rgba(255, 166, 0, 0.736);
+    color: white;
+
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+    transition: 0.3s ease;
+}
+
+.reading-mode-btn:hover {
+    background-color: #e68a00;
+    transform: translateY(-3px);
+}
+
+/* Active Reading Mode colour */
+.reading-mode-btn.active {
+    background-color: #444444bd;
+    color: white;
+}
+
+/* Reading Mode ON */
+
+body.reading-mode {
+    background-color: #fbefd4 !important;
+    color: #3B3025 !important;
+}
+
+/* Main page background */
+body.reading-mode main,
+body.reading-mode section,
+body.reading-mode .container-main,
+body.reading-mode .shiledar-container,
+body.reading-mode .shiledar-word,
+body.reading-mode .forts-names-container,
+body.reading-mode .names-container,
+body.reading-mode .list-of-forts {
+   background-color: #fbefd4 !important;
+    color: #3B3025 !important;
+}
+
+/* Paragraphs and headings */
+body.reading-mode p,
+body.reading-mode li,
+body.reading-mode h1,
+body.reading-mode h2,
+body.reading-mode h3,
+body.reading-mode h4 {
+    color: #3B3025 !important;
+}
+
+/* Comfortable reading */
+body.reading-mode p {
+    line-height: 1.8;
+}
+
+
+
+/* Mobile */
+@media screen and (max-width: 544px) {
+    .reading-mode-btn {
+        right: 15px;
+        bottom: 15px;
+        padding: 10px 13px;
+        font-size: 10px;
     }
 }
