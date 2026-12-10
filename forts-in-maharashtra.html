@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="forts-in-maharashtra.css">
     <link rel="stylesheet" href="forts-mediaqueries.css">
 </head>
-<body>
+<body>    
 
 
     <style>
@@ -30,22 +30,24 @@
                 <!-- <img src="nav logo.png" alt=""> -->
             </div>
             <div class="nav-links flex" id="nav-links">
-                <a href="forts-in-maharashtra.html#">Home</a>
-                <a href="about.html">About us</a>
+                <a href="http://127.0.0.1:5500/MY%20HTML%20PROJECT/Maharashtra_Forts/forts-in-maharashtra.html#">Home</a>
+                <a href="http://127.0.0.1:5500/MY%20HTML%20PROJECT/Maharashtra_Forts/navlinks-code/about.html">About us</a>
                 <a href="#connect-us">Connect us</a>
                 <div class="sign-btn" id="sign-btn">
                     <button  type="submit">Sign up</button>
                 </div>
             </div>
             <a href="#" class="nav-toggle" id="nav-toggle">
-                <i class="fa-solid fa-bars" style="color: #ffffff;"></i> 
+                <i class="fa-solid fa-bars" style="color: #ffffff;"></i>
             </a>
         </div>
     </nav>
 
+
     <button id="backToTop" class="back-to-top">
        Go to Top ↑
     </button>
+
 
     <!-- header -->
 
@@ -67,6 +69,7 @@
 
 <!-- java script -->
     <script>
+        
         const toggleButton = document.getElementById('nav-toggle');
         const navLinks = document.getElementById('nav-links');
 
@@ -99,6 +102,8 @@
             });
         });
 
+       //// // sign in page javascript
+
        
         
         // Sign in page JavaScript
@@ -128,34 +133,53 @@
         });
 
 
-         //below code is for navbar scrolling
 
+
+        //below code is for navbar scrolling
+
+        
+
+        
+            
         const navbar = document.querySelector(".navbar-container");
         const backToTop = document.getElementById("backToTop");
 
-        window.addEventListener("scroll", () => {
+        let scrollTimer;
 
-        // Shrink navbar
+        // Navbar initial state
         navbar.classList.toggle("shrink", window.scrollY > 50);
 
-        // Show Back to Top button
-        backToTop.classList.toggle("show", window.scrollY > 200);
+        // Show button while scrolling
+        window.addEventListener("scroll", () => {
+
+            // Shrink navbar
+            navbar.classList.toggle("shrink", window.scrollY > 50);
+
+            // Show button immediately
+            backToTop.classList.add("show");
+
+            // Reset previous timer
+            clearTimeout(scrollTimer);
+
+            // Hide button after 1 second of no scrolling
+            scrollTimer = setTimeout(() => {
+                backToTop.classList.remove("show");
+            }, 3000);
 
         });
 
         // Scroll to top on button click
         backToTop.addEventListener("click", () => {
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
         });
 
-        });
-
+ 
     </script> 
 
-    <a href="forts-inMaharashtra-swarajyache-shiledar copy.html">
+    <a href="http://127.0.0.1:5500/MY%20HTML%20PROJECT/Maharashtra_Forts/forts-inMaharashtra-swarajyache-shiledar.html">
       <div class="shiledar-container container">
         <img src="rajmudra.jpeg" alt="">
         <h2 class="shiledar-word ">स्वराज्य आणि मराठा इतिहासाचे महानायक</h2>
@@ -4864,6 +4888,33 @@
         </div>
         
     </footer>
+
+
+    <!-- reading mode  -->
+
+    <button id="reading-mode-btn" class="reading-mode-btn">
+        <i class="fa-solid fa-book-open"></i>
+        <span>Reading Mode</span>
+    </button>
+
+    <script>
+        const readingButton = document.getElementById('reading-mode-btn');
+
+        readingButton.addEventListener('click', () => {
+
+        document.body.classList.toggle('reading-mode');
+
+        const isReadingMode = document.body.classList.contains('reading-mode');
+
+        readingButton.classList.toggle('active', isReadingMode);
+
+        readingButton.innerHTML = isReadingMode
+        ? '<i class="fa-solid fa-book"></i> <span>Exit Reading Mode</span>'
+        : '<i class="fa-solid fa-book-open"></i> <span>Reading Mode</span>';
+
+        });
+    </script>
+
 
 </body>
 </html>
