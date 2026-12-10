@@ -66,7 +66,7 @@ a{
 }
 
 .navbar-container.shrink .nav-logo h1 {
-    font-size: clamp(0.85rem, 2vw, 1.3rem);  
+    font-size: clamp(0.85rem, 2vw, 1.3rem); 
     transition: font-size 1s ease;
 }
 
@@ -80,6 +80,7 @@ a{
     font-size: 0.85rem;
     transition: all 1s ease;
 }
+
 
 .navbar-container a{
     color: white;
@@ -149,9 +150,12 @@ a{
    width: 100%;
 }
 
+/* Move underline down when navbar shrinks */
+
 .navbar-container.shrink .nav-links a::after {
     margin-top: -1px;
 }
+
 
 .sign-btn button{
     padding: 10px 22px;
@@ -245,7 +249,12 @@ a{
 }
 
 
+
+/* go to top btn */
+
 /* Back to Top Button */
+
+
 
 .back-to-top {
     position: fixed;
@@ -282,6 +291,11 @@ a{
 .back-to-top:hover {
     background-color: cornflowerblue;
 }
+
+
+
+
+
 
 /* shiledar-container */
 
@@ -322,6 +336,8 @@ a{
     transition: 0.2s;
     background-color: rgba(226, 225, 225, 0.9);
 }
+
+
 
 
 
@@ -399,9 +415,6 @@ a{
     color: #FDFDFD;
 }
 
-/* marquee tag */
-
-
 h2 .marquee{
     background-color: crimson;
     color: rgb(255, 255, 255);
@@ -412,6 +425,34 @@ h2 .marquee{
     letter-spacing: 1px;
     font-size: clamp(0.9rem, 4vw, 1.6rem);
 }
+
+
+h2.marquee {
+    background-color: crimson;
+    color: rgb(255, 255, 255);
+    padding-bottom: 40px;
+    padding-top: 10px;
+    word-spacing: 2px;
+    letter-spacing: 1px;
+    font-size: clamp(0.9rem, 4vw, 1.6rem);
+
+    overflow: hidden;       /* new */
+    white-space: nowrap;    /* new */
+    margin: 50px 0;         /* replaces vspace */
+}
+
+h2.marquee span {
+    display: inline-block;
+    padding-left: 100%;                       /* starts from the right edge */
+    will-change: transform;                   /* smooth on mobile */
+    animation: scroll-left 15s linear infinite;
+}
+
+@keyframes scroll-left {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-100%); }
+}
+
 
 /* main container */
 
@@ -451,7 +492,7 @@ h2 .marquee{
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
-    /* padding-inline: 20px;   /* gap on the left and right */ */
+    /* padding-inline: 4px;   gap on the left and right */
 }
 
 .fort-box-img-container .fort-img img{
@@ -465,8 +506,14 @@ h2 .marquee{
     /* aspect-ratio: 16 / 9; */
     object-fit: cover;
     display: block;
+
     aspect-ratio: 4 / 3;
     object-position: center;
+}
+
+.fort-box-img-container .fort-img {
+    width: 100%;
+    max-width: none;
 }
 
 
@@ -591,6 +638,7 @@ h2 .marquee{
 
 
 
+
 /* footer */
 
 .footer-container{
@@ -683,4 +731,92 @@ h2 .marquee{
 .footer-right span:hover{
     color: black;
     text-decoration: underline;
+}
+
+
+
+
+
+/* Floating Reading Mode Button */
+
+.reading-mode-btn {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 15px 20px;
+    border: none;
+    border-radius: 50px;
+
+    background-color: rgba(255, 166, 0, 0.736);
+    color: white;
+
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+    transition: 0.3s ease;
+}
+
+.reading-mode-btn:hover {
+    background-color: #e68a00;
+    transform: translateY(-3px);
+}
+
+/* Active Reading Mode colour */
+.reading-mode-btn.active {
+    background-color: #444444bd;
+    color: white;
+}
+
+/* Reading Mode ON */
+
+body.reading-mode {
+    background-color: #fbefd4 !important;
+    color: #3B3025 !important;
+}
+
+/* Main page background */
+body.reading-mode main,
+body.reading-mode section,
+body.reading-mode .container-main,
+body.reading-mode .shiledar-container,
+body.reading-mode .shiledar-word,
+body.reading-mode .forts-names-container,
+body.reading-mode .list-of-forts {
+   background-color: #fbefd4 !important;
+    color: #3B3025 !important;
+}
+
+/* Paragraphs and headings */
+body.reading-mode p,
+body.reading-mode li,
+body.reading-mode h1,
+body.reading-mode h2,
+body.reading-mode h3,
+body.reading-mode h4 {
+    color: #3B3025 !important;
+}
+
+/* Comfortable reading */
+body.reading-mode p {
+    line-height: 1.8;
+}
+
+
+
+/* Mobile */
+@media screen and (max-width: 544px) {
+    .reading-mode-btn {
+        right: 15px;
+        bottom: 15px;
+        padding: 10px 13px;
+        font-size: 10px;
+    }
 }
